@@ -1,0 +1,1 @@
+Pri izradi ovih vjezbi koristio sam AI tocnije: Claude kao pomoc pri rjesevanju i razumjevanju zadataka.

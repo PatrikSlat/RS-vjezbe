@@ -1,11 +1,11 @@
 import asyncio
 import time
 
-TIMEOUT = 0.3          # najdulje cekanje po pokusaju (s)
+TIMEOUT = 0.3        
 MAX_POKUSAJA = 3
-POCETNA_ODGODA = 0.5   # odgoda prije drugog pokusaja (s)
+POCETNA_ODGODA = 0.5   
 
-# trajanje dohvata za pokusaje 1, 2 i 3
+
 TRAJANJA = [0.8, 0.6, 0.1]
 
 async def dohvati_brzinu(pokusaj):
@@ -45,3 +45,13 @@ async def main():
     print(f"Sve skupa je trajalo {time.perf_counter() - pocetak:.2f} s")
 
 asyncio.run(main())
+
+
+"""
+Prva dva pokusaja istekla su nakon 0.3s, a treci je uspio i vratio 54km/h.
+
+Sva tri pokusaja su istekla, a nakon treceg isteka je klijent je odmah javio neuspjeh i to bez dodatnog cekanja.
+
+Poslata su 3 zahtjeva, a
+izmedu pokusaja je cekao 2 puta, i to 0.5s prije drugoga i 1.0s prije trecega
+"""
